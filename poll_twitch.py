@@ -37,7 +37,8 @@ def request_json(url, headers=None, data=None):
             if err.code == 429 or err.code >= 500:
                 time.sleep(2 ** attempt)
                 continue
-            raise
+            detail = err.read().decode("utf-8", "replace")[:300]
+            sys.exit(f"Twitch answered {err.code} for {url.split('?')[0]}: {detail}")
         except urllib.error.URLError:
             time.sleep(2 ** attempt)
     raise RuntimeError(f"Gave up after retries: {url}")
