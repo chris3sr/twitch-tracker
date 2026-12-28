@@ -1,7 +1,8 @@
 # Twitch category tracker
 
-Every 15 minutes a GitHub Action asks Twitch who is live in each category and appends one row per
-category to `data/snapshots.csv`:
+A GitHub Action asks Twitch every 15 minutes who is live in each category and appends one row per
+category to `data/snapshots.csv`. GitHub starts scheduled runs less often than asked, so each run stays
+on for a bit over an hour and takes 5 snapshots (`collect.sh`):
 
 | column | meaning |
 |---|---|
@@ -18,9 +19,8 @@ category to `data/snapshots.csv`:
    Name: anything. OAuth redirect URL: `http://localhost`. Category: Analytics Tool.
    Client type: Confidential. Copy the **Client ID**, then make a **New Secret** and copy it.
 2. **Create a GitHub repo** and upload everything in this folder (keep the `.github` folder).
-   A **public** repo is recommended: Actions minutes are free and unlimited there. A private repo
-   gets 2,000 free minutes a month, and a 15-minute schedule uses about 2,900, so change the cron
-   line to `*/30 * * * *` if you go private.
+   Keep it **public**: Actions minutes are free there. The tracker runs nearly all the time, about
+   44,000 minutes a month, and a private repo only gets 2,000 free.
 3. **Add the secrets:** repo → Settings → Secrets and variables → Actions → New repository secret.
    Add `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET`.
 4. **Test it:** Actions tab → "Poll Twitch categories" → Run workflow. After about 30 seconds,

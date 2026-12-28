@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Take one snapshot of live viewership for a few Twitch categories and append it to a CSV.
 
-Run every 15 minutes (see .github/workflows/poll.yml). Needs two environment variables
+Run every 15 minutes by collect.sh (see .github/workflows/poll.yml). Needs two environment variables
 from a Twitch app (https://dev.twitch.tv/console/apps): TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET.
 Standard library only.
 """
