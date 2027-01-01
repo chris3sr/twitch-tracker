@@ -1125,3 +1125,5 @@ timestamp_utc,category,viewers,channels,top5_viewers,median_viewers
 2027-01-01T03:30:00Z,World of Warcraft,36173,1331,19432,3
 2027-01-01T03:45:00Z,Software and Game Development,833,143,383,1
 2027-01-01T03:45:00Z,World of Warcraft,35408,1289,19200,3
+2027-01-01T04:00:00Z,Software and Game Development,854,144,390,1.0
+2027-01-01T04:00:00Z,World of Warcraft,34684,1286,18354,3.0
